@@ -11,9 +11,20 @@ export type ChangelogMonth = {
 
 export const changelog: ChangelogMonth[] = [
 	{
+		month: '2026 年 12 月',
+		title: 'AI 發音分析與泛聽字幕',
+		versions: '網頁／iOS 1.1.4、Android 2.1.4',
+		items: [
+			'AI 發音分析：「開口」錄完音後標出念錯、漏掉的字；英文會指出哪個音念成了別的音（例如 th 念成 s）並提示嘴型，字跟字之間停太久也會提醒',
+			'付費會員錄完自動分析、不限次數；免費會員每天 6 次，可在練法設定的「開口」切換要不要自動分析',
+			'整篇泛聽可以開「字幕」跟著看，點字幕重播這句、左右滑換句；電腦版字幕兩側有上一句／下一句按鈕',
+			'連續天數中斷時，改顯示幾天沒練',
+		],
+	},
+	{
 		month: '2026 年 11 月',
 		title: '單字收藏與從其他 App 分享',
-		versions: '網頁／iOS 1.1.2、Android 2.1.2',
+		versions: '網頁／iOS 1.1.2、1.1.3；Android 2.1.2、2.1.3',
 		items: [
 			'Podcast 一鍵變課程：貼上 Apple Podcasts、Spotify 或 YouTube Music 的節目或單集連結，就會列出集數，選一集轉成雙語課程，原音一起帶進來',
 			'從其他 App 分享給 SubFit：Podcast、瀏覽器、相簿、錄音 App 按「分享」選 SubFit 就能匯入，反白的文字和 TXT 檔也可以',
@@ -21,6 +32,9 @@ export const changelog: ChangelogMonth[] = [
 			'全檔循環播放器可以拖曳進度條',
 			'學習進度新增五週練習月曆，可以和兩週長條圖切換',
 			'支援匯入 VOA Learning English 文章連結',
+			'AI 講解裡句子沒被挑到的字也能點：點一個字，或點頭再點尾選片語，按 + 存成生字',
+			'「進度 → 我的生字」可以匯出成 Anki 單字卡，每個字都附發音',
+			'新增西班牙文',
 		],
 	},
 	{
