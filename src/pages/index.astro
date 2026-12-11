@@ -3,6 +3,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { organization, softwareApplication, website } from '../data/schema';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import PostGrid from '../components/PostGrid.astro';
@@ -74,6 +76,7 @@ const plans = [
 <html lang="zh-TW">
 	<head>
 		<BaseHead title={`${SITE_TITLE} — 讓你遇到的每一句，都能變成你的練習`} description={SITE_DESCRIPTION} />
+		<JsonLd data={[organization(), website(), softwareApplication()]} />
 	</head>
 	<body>
 		<Header />

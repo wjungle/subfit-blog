@@ -5,17 +5,46 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
 import { AWARD } from '../consts';
+import { blogPosting, breadcrumb, SITE_URL } from '../data/schema';
 import awardImage from '../assets/golden-code-award.webp';
 
 type Props = CollectionEntry<'blog'>['data'];
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+
+// 這個 layout 也被關於、價格、條款等頁面共用；只有 /blog/ 底下的文章輸出文章型結構化資料
+const isArticle = Astro.url.pathname.startsWith('/blog/');
+const pageURL = new URL(Astro.url.pathname, Astro.site).href;
+const schema = isArticle
+	? [
+			blogPosting({
+				title,
+				description,
+				url: pageURL,
+				image: new URL(heroImage ? heroImage.src : '/og-image.jpg', Astro.site).href,
+				pubDate,
+				updatedDate,
+			}),
+			breadcrumb([
+				{ name: '首頁', url: `${SITE_URL}/` },
+				{ name: '文章', url: `${SITE_URL}/blog/` },
+				{ name: title, url: pageURL },
+			]),
+		]
+	: null;
 ---
 
 <html lang="zh-TW">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={heroImage}
+			article={isArticle ? { publishedTime: pubDate, modifiedTime: updatedDate } : undefined}
+		/>
+		{schema && <JsonLd data={schema} />}
 		<style>
 			main {
 				width: 100%;

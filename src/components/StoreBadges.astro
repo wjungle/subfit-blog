@@ -1,14 +1,14 @@
 ---
 // App Store / Google Play 官方下載徽章（首頁 hero 與底部 CTA 共用）
 // 官方規範：徽章不可變形、改色或加工，只能等比例縮放。
+import { APP_STORE_URL, PLAY_URL } from '../data/schema';
+
 interface Props {
 	center?: boolean;
 }
 
 const { center = false } = Astro.props;
 
-const APP_STORE_URL = 'https://apps.apple.com/tw/app/subfit/id6790284001';
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.subfit.app';
 ---
 
 <div class:list={['stores', { center }]}>

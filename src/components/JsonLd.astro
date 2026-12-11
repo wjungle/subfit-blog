@@ -1,0 +1,16 @@
+---
+// 輸出 schema.org JSON-LD。傳一個物件或多個物件（多個會包成 @graph）
+// 產生器在 src/data/schema.ts
+interface Props {
+	data: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { data } = Astro.props;
+const json = Array.isArray(data)
+	? { '@context': 'https://schema.org', '@graph': data }
+	: { '@context': 'https://schema.org', ...data };
+// 跳脫 "<"，避免內容中的 </script> 提早結束標籤
+const html = JSON.stringify(json).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={html} />

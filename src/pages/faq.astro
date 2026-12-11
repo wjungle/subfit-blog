@@ -2,29 +2,20 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
 import { faqs } from '../data/faqs';
+import { faqPage } from '../data/schema';
 
 const title = 'SubFit 常見問題 FAQ — 100LS 跟讀法、SRT 字幕訓練';
 const description = 'SubFit 常見問題：什麼是 100LS 跟讀法、如何匯入 SRT 字幕、支援哪些語言、是否免費等問題解答。';
 
-const schema = {
-	'@context': 'https://schema.org',
-	'@type': 'FAQPage',
-	mainEntity: faqs.map((faq) => ({
-		'@type': 'Question',
-		name: faq.question,
-		acceptedAnswer: {
-			'@type': 'Answer',
-			text: faq.answer,
-		},
-	})),
-};
+const schema = faqPage(faqs);
 ---
 
 <html lang="zh-TW">
 	<head>
 		<BaseHead title={title} description={description} />
-		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+		<JsonLd data={schema} />
 		<style>
 			main {
 				width: 100%;

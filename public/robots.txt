@@ -1,0 +1,19 @@
+# SubFit Blog — 歡迎搜尋引擎與 AI 引擎讀取與引用
+User-agent: *
+Allow: /
+
+# AI 爬蟲（明確允許，方便 ChatGPT、Claude、Perplexity、Gemini 等引用文章）
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://blog.subfit.app/sitemap-index.xml
