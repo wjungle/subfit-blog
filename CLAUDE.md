@@ -60,8 +60,14 @@ description: '文章摘要（也用於 SEO meta description）'
 pubDate: 'YYYY-MM-DD'
 heroImage: './hero.jpg'   # 可選，放在同目錄或 src/assets/
 draft: true               # 可選，設為 true 即隱藏（不產生頁面、不進列表/RSS/sitemap）
+summary: '2–3 句直接回答標題的問題'   # 建議填（AEO）：標題下「重點摘要」框
+faqs:                      # 建議填（AEO）：文末「常見問題」＋ FAQPage 結構化資料
+  - question: '問題？'
+    answer: '答案'
 ---
 ```
+
+- **AEO（讓 AI 引擎引用）**：`summary` 與 `faqs` 只從文章原文整理，不新增說法；結構化資料集中在 `src/data/schema.ts`，用 `<JsonLd>` 元件輸出，不要在頁面手寫 JSON-LD。`/llms.txt` 由 `src/pages/llms.txt.ts` 自動產生。
 
 - **有附圖的文章**：一篇一個資料夾，如 `src/content/blog/<slug>/index.mdx`，圖片放同資料夾，用 `![說明](./1.jpg)` 引用（Astro 會自動轉 webp）。網址仍是 `/blog/<slug>/`。
 - **表格**：MDX 已開 GFM（`astro.config.mjs` 的 `mdx({ gfm: true })`）。儲存格內**不要寫 `<br/>`**，MDX 會當成 JSX 元件，整個表格就不會被解析。
