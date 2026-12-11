@@ -7,12 +7,12 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { AWARD } from '../consts';
-import { blogPosting, breadcrumb, SITE_URL } from '../data/schema';
+import { author, blogPosting, breadcrumb, faqPage, SITE_URL } from '../data/schema';
 import awardImage from '../assets/golden-code-award.webp';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, summary, faqs } = Astro.props;
 
 // 這個 layout 也被關於、價格、條款等頁面共用；只有 /blog/ 底下的文章輸出文章型結構化資料
 const isArticle = Astro.url.pathname.startsWith('/blog/');
@@ -32,8 +32,10 @@ const schema = isArticle
 				{ name: '文章', url: `${SITE_URL}/blog/` },
 				{ name: title, url: pageURL },
 			]),
+			...(faqs?.length ? [faqPage(faqs)] : []),
 		]
 	: null;
+const authorName = author().name;
 ---
 
 <html lang="zh-TW">
@@ -86,6 +88,7 @@ const schema = isArticle
 			}
 			.date {
 				display: inline-block;
+				line-height: 1.6;
 				margin-bottom: 1em;
 				padding: 0.2em 0.9em;
 				border-radius: 999px;
@@ -94,8 +97,48 @@ const schema = isArticle
 				font-size: 0.85em;
 				font-weight: 600;
 			}
-			.last-updated-on {
-				font-style: italic;
+			.byline {
+				margin: 0 0 1.2em;
+				color: rgb(var(--gray));
+				font-size: 0.95em;
+				line-height: 1.5;
+			}
+			.byline a {
+				color: var(--accent-dark);
+				font-weight: 700;
+				text-decoration: none;
+			}
+			.summary {
+				margin: 0 0 2em;
+				padding: 1em 1.3em;
+				border-left: 5px solid var(--accent);
+				border-radius: 0 var(--radius) var(--radius) 0;
+				background: var(--accent-soft);
+			}
+			.summary p {
+				margin: 0;
+			}
+			.summary .summary-label {
+				margin-bottom: 0.4em;
+				color: var(--accent-dark);
+				font-size: 0.9em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+			}
+			.post-faq {
+				margin-top: 3em;
+			}
+			.post-faq .faq-item h3 {
+				margin: 1.4em 0 0.4em;
+				font-size: 1.1em;
+			}
+			.post-faq .faq-item p {
+				margin: 0;
+			}
+			/* 更新日期與發佈日期排同一行，用「·」隔開（舊版斜體分兩行，擠在膠囊裡） */
+			.last-updated-on::before {
+				content: '·';
+				margin: 0 0.5em;
 			}
 			.prose :global(h2) {
 				margin-top: 2em;
@@ -139,16 +182,44 @@ const schema = isArticle
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
-									<div class="last-updated-on">
+									<span class="last-updated-on">
 										更新於 <FormattedDate date={updatedDate} />
-									</div>
+									</span>
 								)
 							}
 						</div>
 						<h1>{title}</h1>
+						{
+							isArticle && (
+								<p class="byline">
+									文／<a href="/about/#author" rel="author">{authorName}</a>
+								</p>
+							)
+						}
 						<hr />
 					</div>
-						<slot />
+					{
+						summary && (
+							<aside class="summary" aria-label="重點摘要">
+								<p class="summary-label">重點摘要</p>
+								<p>{summary}</p>
+							</aside>
+						)
+					}
+					<slot />
+					{
+						faqs && faqs.length > 0 && (
+							<section class="post-faq">
+								<h2>常見問題</h2>
+								{faqs.map((faq) => (
+									<div class="faq-item">
+										<h3>{faq.question}</h3>
+										<p>{faq.answer}</p>
+									</div>
+								))}
+							</section>
+						)
+					}
 					<div class="cta-box">
 						<p>想把文章裡提到的技巧直接練起來？</p>
 						<a href="https://subfit.app" target="_blank" rel="noopener noreferrer">
